@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Impact - Community Knowledge Engine</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'SAP 72', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0F828F 0%, #0A5F6A 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            color: white;
+        }
+
+        .slide-container {
+            max-width: 1300px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .slide-header {
+            margin-bottom: 60px;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        .logo {
+            font-size: 32px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+
+        h1 {
+            font-size: 52px;
+            margin-bottom: 20px;
+            font-weight: 300;
+        }
+
+        .content {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 16px;
+            padding: 60px;
+            margin-bottom: 40px;
+            animation: fadeInUp 1s ease 0.3s both;
+        }
+
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .impact-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 40px 30px;
+            border-radius: 12px;
+            transition: transform 0.3s ease, background 0.3s ease;
+            animation: fadeInScale 0.8s ease backwards;
+        }
+
+        .impact-card:nth-child(1) {
+            animation-delay: 0.6s;
+        }
+
+        .impact-card:nth-child(2) {
+            animation-delay: 0.8s;
+        }
+
+        .impact-card:nth-child(3) {
+            animation-delay: 1s;
+        }
+
+        .impact-card:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-8px);
+        }
+
+        .impact-icon {
+            font-size: 56px;
+            margin-bottom: 20px;
+        }
+
+        .impact-title {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .impact-desc {
+            font-size: 16px;
+            opacity: 0.95;
+            line-height: 1.6;
+        }
+
+        .closing-section {
+            animation: fadeIn 1.2s ease 1.3s both;
+        }
+
+        .closing-title {
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 24px;
+        }
+
+        .closing-text {
+            font-size: 18px;
+            line-height: 1.8;
+            opacity: 0.95;
+            max-width: 900px;
+            margin: 0 auto 40px;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 40px;
+            animation: fadeIn 1.2s ease 1.5s both;
+        }
+
+        .nav-button {
+            display: inline-block;
+            padding: 16px 40px;
+            background: white;
+            color: #0F828F;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .nav-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-button.secondary {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid white;
+        }
+
+        .nav-button.secondary:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .keyboard-hint {
+            margin-top: 30px;
+            font-size: 13px;
+            opacity: 0.8;
+            animation: fadeIn 1.2s ease 1.7s both;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <div class="slide-header">
+            <div class="logo">SAP</div>
+            <h1>The Impact</h1>
+        </div>
+
+        <div class="content">
+            <div class="impact-grid">
+                <div class="impact-card">
+                    <div class="impact-icon">⚡</div>
+                    <div class="impact-title">Support Efficiency</div>
+                    <div class="impact-desc">
+                        Engineers freed from consulting work to focus on core technical support, improving response times and resolution quality
+                    </div>
+                </div>
+
+                <div class="impact-card">
+                    <div class="impact-icon">🌟</div>
+                    <div class="impact-title">Community Activation</div>
+                    <div class="impact-desc">
+                        SAP Community's vast expertise now actively leveraged, creating a vibrant problem-solving ecosystem
+                    </div>
+                </div>
+
+                <div class="impact-card">
+                    <div class="impact-icon">🧠</div>
+                    <div class="impact-title">Knowledge Growth</div>
+                    <div class="impact-desc">
+                        Continuously learning system that gets smarter with every interaction, building durable, reusable knowledge
+                    </div>
+                </div>
+            </div>
+
+            <div class="closing-section">
+                <div class="closing-title">Building a Sustainable Support Ecosystem</div>
+                <div class="closing-text">
+                    The Community Knowledge Engine establishes a smart, closed-loop workflow centered on the SAP Community.
+                    It ensures consulting inquiries are efficiently redirected, collaboratively resolved, and transformed into
+                    durable knowledge—evolving the SAP Community into an active, continuously learning solution hub.
+                </div>
+            </div>
+        </div>
+
+        <div class="nav-buttons">
+            <a href="../prototype/index.html" class="nav-button">🔄 Explore Prototype</a>
+            <a href="../launcher.html" class="nav-button secondary">🏠 Back to Start</a>
+        </div>
+
+        <div class="keyboard-hint">
+            Press <strong>R</strong> to restart | <strong>Esc</strong> to return to launcher
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'r' || e.key === 'R') {
+                window.location.href = '../launcher.html';
+            } else if (e.key === 'Escape') {
+                window.location.href = '../launcher.html';
+            } else if (e.key === ' ' || e.key === 'Enter') {
+                e.preventDefault();
+                window.location.href = '../prototype/index.html';
+            }
+        });
+    </script>
+</body>
+</html>

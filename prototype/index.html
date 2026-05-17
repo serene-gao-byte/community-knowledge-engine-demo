@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community Knowledge Engine - Interactive Prototype</title>
+    <link rel="stylesheet" href="servicenow-ui.css">
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="header-left">
+            <div class="sap-logo">SAP</div>
+            <div class="app-title">Community Knowledge Engine</div>
+        </div>
+        <div class="breadcrumb">Smart Triage & Routing › Major Post Detection</div>
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="progress-container">
+        <div class="progress-steps">
+            <div class="step-dot active" data-step="1">1</div>
+            <div class="step-connector"></div>
+            <div class="step-dot" data-step="2">2</div>
+            <div class="step-connector"></div>
+            <div class="step-dot" data-step="3">3</div>
+            <div class="step-connector"></div>
+            <div class="step-dot" data-step="4">4</div>
+            <div class="step-connector"></div>
+            <div class="step-dot" data-step="5">5</div>
+            <div class="step-connector"></div>
+            <div class="step-dot" data-step="6">6</div>
+        </div>
+        <div class="step-label">Step 1 of 6: Major Post Detection</div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Screenshot Area -->
+        <div class="screenshot-area">
+            <div class="screenshot-container">
+                <img src="../assets/screenshots/1.1 Major Post.png" alt="Major Post Detection">
+            </div>
+        </div>
+
+        <!-- Context Panel -->
+        <div class="context-panel">
+            <div class="step-header">
+                <span class="step-number">STEP 1</span>
+                <h2 class="step-title">Major Post Detection</h2>
+            </div>
+
+            <div class="section">
+                <div class="section-title">What's Happening</div>
+                <div class="section-content">
+                    When a new consulting question is posted to the SAP Community, the Community Knowledge Engine immediately analyzes its content to determine if it represents a new topic or duplicates an existing discussion.
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-title">Key Features</div>
+                <ul class="features-list">
+                    <li>Intelligent topic detection and classification</li>
+                    <li>Major Post designation for new discussions</li>
+                    <li>Related content identification</li>
+                    <li>Automatic categorization</li>
+                </ul>
+            </div>
+
+            <div class="status-indicator active">
+                <div class="status-dot"></div>
+                System Active - Monitoring
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Controls -->
+    <div class="controls">
+        <div class="nav-buttons">
+            <button id="prev-btn" class="btn-secondary" disabled>← Previous Step</button>
+            <button id="next-btn" class="btn-primary">Next Step →</button>
+        </div>
+        <button id="restart-btn" class="restart-btn">⟲ Restart Demo</button>
+    </div>
+
+    <script src="workflow-engine.js"></script>
+</body>
+</html>

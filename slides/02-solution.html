@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Solution - Community Knowledge Engine</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'SAP 72', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0070F2 0%, #0050B8 100%);
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            color: white;
+        }
+
+        .slide-container {
+            max-width: 1300px;
+            padding: 60px;
+            text-align: center;
+        }
+
+        .slide-header {
+            margin-bottom: 60px;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        .logo {
+            font-size: 32px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+
+        h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            font-weight: 300;
+        }
+
+        .subtitle {
+            font-size: 22px;
+            opacity: 0.9;
+        }
+
+        .content {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 16px;
+            padding: 60px;
+            margin-bottom: 40px;
+            animation: fadeInUp 1s ease 0.3s both;
+        }
+
+        .architecture {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            margin-bottom: 40px;
+        }
+
+        .arch-column {
+            text-align: left;
+            animation: fadeInScale 0.8s ease backwards;
+        }
+
+        .arch-column:nth-child(1) {
+            animation-delay: 0.6s;
+        }
+
+        .arch-column:nth-child(2) {
+            animation-delay: 0.9s;
+        }
+
+        .arch-title {
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 24px;
+            text-align: center;
+        }
+
+        .arch-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+            display: block;
+            text-align: center;
+        }
+
+        .arch-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            transition: transform 0.3s ease, background 0.3s ease;
+            cursor: pointer;
+        }
+
+        .arch-item:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateX(8px);
+        }
+
+        .arch-item-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .arch-item-desc {
+            font-size: 14px;
+            opacity: 0.9;
+            line-height: 1.5;
+        }
+
+        .flow-arrows {
+            text-align: center;
+            margin: 40px 0;
+            font-size: 36px;
+            animation: fadeIn 1.2s ease 1.2s both;
+        }
+
+        .cta-section {
+            animation: fadeIn 1.2s ease 1.4s both;
+        }
+
+        .cta-text {
+            font-size: 20px;
+            margin-bottom: 30px;
+            opacity: 0.95;
+        }
+
+        .nav-button {
+            display: inline-block;
+            padding: 20px 50px;
+            background: white;
+            color: #0070F2;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+        }
+
+        .nav-button:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .keyboard-hint {
+            margin-top: 30px;
+            font-size: 13px;
+            opacity: 0.8;
+            animation: fadeIn 1.2s ease 1.6s both;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <div class="slide-header">
+            <div class="logo">SAP</div>
+            <h1>Our Solution</h1>
+            <p class="subtitle">The Community Knowledge Engine</p>
+        </div>
+
+        <div class="content">
+            <div class="architecture">
+                <div class="arch-column">
+                    <div class="arch-icon">🎯</div>
+                    <div class="arch-title">Smart Triage & Routing</div>
+
+                    <div class="arch-item">
+                        <div class="arch-item-title">Monitor & Redirect</div>
+                        <div class="arch-item-desc">
+                            Analyze new community questions and route to existing Major Posts or create new ones
+                        </div>
+                    </div>
+
+                    <div class="arch-item">
+                        <div class="arch-item-title">Automated Resolution</div>
+                        <div class="arch-item-desc">
+                            AI-powered search across knowledge base to automatically resolve common issues
+                        </div>
+                    </div>
+
+                    <div class="arch-item">
+                        <div class="arch-item-title">Intelligent Routing</div>
+                        <div class="arch-item-desc">
+                            Route unresolved cases to best-matched community experts or support engineers
+                        </div>
+                    </div>
+                </div>
+
+                <div class="arch-column">
+                    <div class="arch-icon">📚</div>
+                    <div class="arch-title">Knowledge Growth & Learning</div>
+
+                    <div class="arch-item">
+                        <div class="arch-item-title">Curate Solutions</div>
+                        <div class="arch-item-desc">
+                            Experts solve issues and enhance collective knowledge by updating Major Posts
+                        </div>
+                    </div>
+
+                    <div class="arch-item">
+                        <div class="arch-item-title">Continuous Improvement</div>
+                        <div class="arch-item-desc">
+                            All interactions feed into learning system, improving resolution accuracy and routing
+                        </div>
+                    </div>
+
+                    <div class="arch-item">
+                        <div class="arch-item-title">Knowledge Loop</div>
+                        <div class="arch-item-desc">
+                            Solutions become immediately available for future automated resolutions
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flow-arrows">
+                ⤵ Continuous Feedback Loop ⤴
+            </div>
+        </div>
+
+        <div class="cta-section">
+            <p class="cta-text">Experience the workflow in action</p>
+            <a href="../prototype/index.html" class="nav-button">🚀 Enter the System</a>
+        </div>
+
+        <div class="keyboard-hint">
+            Press <strong>Space</strong> or <strong>Enter</strong> to continue
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('keydown', (e) => {
+            if (e.key === ' ' || e.key === 'Enter') {
+                e.preventDefault();
+                window.location.href = '../prototype/index.html';
+            } else if (e.key === 'Escape') {
+                window.location.href = '../launcher.html';
+            } else if (e.key === 'ArrowLeft') {
+                window.location.href = '01-problem.html';
+            }
+        });
+    </script>
+</body>
+</html>

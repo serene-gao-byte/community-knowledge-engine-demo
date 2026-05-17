@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Challenge - Community Knowledge Engine</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'SAP 72', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .slide-container {
+            max-width: 1200px;
+            padding: 60px;
+            text-align: center;
+        }
+
+        .slide-header {
+            margin-bottom: 60px;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        .logo {
+            font-size: 32px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            color: #0070F2;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 48px;
+            color: #333;
+            margin-bottom: 20px;
+            font-weight: 300;
+        }
+
+        .highlight {
+            color: #0070F2;
+            font-weight: 600;
+        }
+
+        .content {
+            background: white;
+            border-radius: 16px;
+            padding: 60px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            margin-bottom: 40px;
+            animation: fadeInUp 1s ease 0.3s both;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .stat-card {
+            padding: 30px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #E8F4FF 0%, #D4EAFF 100%);
+            transition: transform 0.3s ease;
+            animation: fadeInScale 0.8s ease backwards;
+        }
+
+        .stat-card:nth-child(1) {
+            animation-delay: 0.5s;
+        }
+
+        .stat-card:nth-child(2) {
+            animation-delay: 0.7s;
+        }
+
+        .stat-card:nth-child(3) {
+            animation-delay: 0.9s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .stat-year {
+            font-size: 20px;
+            color: #666;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .stat-number {
+            font-size: 64px;
+            font-weight: bold;
+            color: #0070F2;
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            font-size: 16px;
+            color: #666;
+        }
+
+        .arrow {
+            font-size: 48px;
+            color: #F2B90F;
+            margin: 0 20px;
+        }
+
+        .definition-box {
+            background: #fff3cd;
+            border-left: 4px solid #F2B90F;
+            padding: 24px;
+            border-radius: 8px;
+            text-align: left;
+            margin-bottom: 40px;
+            animation: fadeIn 1.2s ease 1s both;
+        }
+
+        .definition-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #856404;
+            margin-bottom: 12px;
+        }
+
+        .definition-text {
+            font-size: 15px;
+            color: #856404;
+            line-height: 1.6;
+        }
+
+        .impact-section {
+            animation: fadeIn 1.2s ease 1.2s both;
+        }
+
+        .impact-title {
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .impact-card {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .impact-icon {
+            font-size: 40px;
+        }
+
+        .impact-text {
+            text-align: left;
+            font-size: 15px;
+            color: #666;
+        }
+
+        .nav-button {
+            display: inline-block;
+            padding: 16px 40px;
+            background: #0070F2;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            animation: fadeIn 1.2s ease 1.4s both;
+        }
+
+        .nav-button:hover {
+            background: #0050B8;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 112, 242, 0.3);
+        }
+
+        .keyboard-hint {
+            margin-top: 30px;
+            font-size: 13px;
+            color: #999;
+            animation: fadeIn 1.2s ease 1.6s both;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <div class="slide-header">
+            <div class="logo">SAP</div>
+            <h1>The Challenge: <span class="highlight">Efficiency Gap</span> in Support</h1>
+        </div>
+
+        <div class="content">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-year">2023</div>
+                    <div class="stat-number">14%</div>
+                    <div class="stat-label">Consulting Cases</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-year">2024</div>
+                    <div class="stat-number">18%</div>
+                    <div class="stat-label">Consulting Cases</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-year">2025</div>
+                    <div class="stat-number">19%</div>
+                    <div class="stat-label">Consulting Cases</div>
+                </div>
+            </div>
+
+            <div class="definition-box">
+                <div class="definition-title">📋 What are Consulting Cases?</div>
+                <div class="definition-text">
+                    Complex questions seeking recommendations or solutions that require high effort to provide answers, which usually aren't applicable to all customers. These should be directed to SAP Community or professional services—not technical support.
+                </div>
+            </div>
+
+            <div class="impact-section">
+                <div class="impact-title">The Dual Inefficiency</div>
+                <div class="impact-grid">
+                    <div class="impact-card">
+                        <div class="impact-icon">⚠️</div>
+                        <div class="impact-text">
+                            <strong>Support engineers</strong> diverted from core technical work to consulting inquiries
+                        </div>
+                    </div>
+                    <div class="impact-card">
+                        <div class="impact-icon">💤</div>
+                        <div class="impact-text">
+                            <strong>SAP Community's</strong> vast problem-solving potential remains underutilized
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <a href="02-solution.html" class="nav-button">See Our Solution →</a>
+
+        <div class="keyboard-hint">
+            Press <strong>Space</strong> or <strong>Enter</strong> to continue
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('keydown', (e) => {
+            if (e.key === ' ' || e.key === 'Enter') {
+                e.preventDefault();
+                window.location.href = '02-solution.html';
+            } else if (e.key === 'Escape') {
+                window.location.href = '../launcher.html';
+            }
+        });
+    </script>
+</body>
+</html>

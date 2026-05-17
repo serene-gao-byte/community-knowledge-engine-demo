@@ -1,0 +1,518 @@
+/* ServiceNow-Inspired UI Styling for Community Knowledge Engine */
+
+/* ============================================
+   GLOBAL STYLES
+   ============================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* SAP/ServiceNow Color Palette */
+    --primary-blue: #0070F2;
+    --primary-blue-dark: #0050B8;
+    --secondary-blue: #E8F4FF;
+    --success-green: #0F828F;
+    --warning-yellow: #F2B90F;
+    --neutral-white: #FFFFFF;
+    --neutral-light: #F4F4F4;
+    --neutral-gray: #E0E0E0;
+    --neutral-dark: #333333;
+    --text-primary: #333333;
+    --text-secondary: #666666;
+
+    /* Spacing */
+    --spacing-xs: 4px;
+    --spacing-sm: 8px;
+    --spacing-md: 16px;
+    --spacing-lg: 24px;
+    --spacing-xl: 32px;
+
+    /* Transitions */
+    --transition-fast: 200ms ease;
+    --transition-normal: 300ms ease-in-out;
+    --transition-slow: 400ms ease;
+}
+
+body {
+    font-family: 'Segoe UI', 'SAP 72', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--neutral-light);
+    color: var(--text-primary);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* ============================================
+   HEADER
+   ============================================ */
+
+.header {
+    background: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-blue-dark) 100%);
+    color: white;
+    padding: var(--spacing-md) var(--spacing-xl);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-lg);
+}
+
+.sap-logo {
+    font-size: 28px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.app-title {
+    font-size: 18px;
+    font-weight: 500;
+    border-left: 2px solid rgba(255, 255, 255, 0.3);
+    padding-left: var(--spacing-lg);
+}
+
+.breadcrumb {
+    font-size: 13px;
+    opacity: 0.9;
+}
+
+/* ============================================
+   PROGRESS BAR
+   ============================================ */
+
+.progress-container {
+    background: var(--secondary-blue);
+    padding: var(--spacing-md) var(--spacing-xl);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--neutral-gray);
+}
+
+.progress-steps {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.step-dot {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--neutral-gray);
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition-normal);
+    position: relative;
+}
+
+.step-dot:hover {
+    transform: scale(1.05);
+}
+
+.step-dot.active {
+    background: var(--primary-blue);
+    color: white;
+    transform: scale(1.1);
+    box-shadow: 0 4px 12px rgba(0, 112, 242, 0.4);
+}
+
+.step-dot.completed {
+    background: var(--success-green);
+    color: white;
+}
+
+.step-connector {
+    width: 40px;
+    height: 2px;
+    background: var(--neutral-gray);
+    transition: background var(--transition-normal);
+}
+
+.step-connector.completed {
+    background: var(--success-green);
+}
+
+.step-label {
+    font-size: 14px;
+    color: var(--text-primary);
+    font-weight: 500;
+}
+
+/* ============================================
+   MAIN CONTENT
+   ============================================ */
+
+.main-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 0;
+    min-height: calc(100vh - 180px);
+    background: white;
+}
+
+/* Screenshot Area */
+.screenshot-area {
+    background: #fff;
+    padding: var(--spacing-xl);
+    border-right: 1px solid var(--neutral-gray);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.screenshot-container {
+    width: 100%;
+    max-width: 900px;
+    position: relative;
+    animation: fadeInScale 0.6s ease;
+}
+
+.screenshot-container img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    display: block;
+}
+
+/* Annotations */
+.annotation {
+    position: absolute;
+    background: var(--primary-blue);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    box-shadow: 0 4px 12px rgba(0, 112, 242, 0.3);
+    z-index: 10;
+    animation: fadeInUp 0.5s ease both;
+    max-width: 220px;
+    line-height: 1.4;
+}
+
+.annotation::before {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 0;
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
+    border-top: 8px solid var(--primary-blue);
+    bottom: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.annotation.top::before {
+    border-top: none;
+    border-bottom: 8px solid var(--primary-blue);
+    top: -8px;
+    bottom: auto;
+}
+
+/* Context Panel */
+.context-panel {
+    background: #f8f9fa;
+    padding: var(--spacing-xl);
+    overflow-y: auto;
+}
+
+.step-header {
+    margin-bottom: var(--spacing-lg);
+}
+
+.step-number {
+    display: inline-block;
+    background: var(--primary-blue);
+    color: white;
+    padding: 4px 12px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: var(--spacing-sm);
+}
+
+.step-title {
+    font-size: 24px;
+    color: var(--text-primary);
+    margin-bottom: var(--spacing-sm);
+    font-weight: 600;
+}
+
+.section {
+    margin-bottom: var(--spacing-lg);
+}
+
+.section-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--primary-blue);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 12px;
+}
+
+.section-content {
+    font-size: 15px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+.features-list {
+    list-style: none;
+}
+
+.features-list li {
+    padding: 8px 0;
+    padding-left: 24px;
+    position: relative;
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+.features-list li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--success-green);
+    font-weight: bold;
+}
+
+.status-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #d4edda;
+    color: #155724;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-top: var(--spacing-md);
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--success-green);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+}
+
+.status-indicator.processing {
+    background: #cce5ff;
+    color: #004085;
+}
+
+.status-indicator.processing .status-dot {
+    background: var(--primary-blue);
+}
+
+/* ============================================
+   BOTTOM CONTROLS
+   ============================================ */
+
+.controls {
+    background: white;
+    padding: var(--spacing-lg) var(--spacing-xl);
+    border-top: 1px solid var(--neutral-gray);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    bottom: 0;
+    z-index: 50;
+}
+
+.nav-buttons {
+    display: flex;
+    gap: 12px;
+}
+
+button {
+    padding: 12px 28px;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition-normal);
+    font-family: inherit;
+}
+
+.btn-secondary {
+    background: #e9ecef;
+    color: var(--text-primary);
+}
+
+.btn-secondary:hover {
+    background: #dee2e6;
+}
+
+.btn-secondary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.btn-primary {
+    background: var(--primary-blue);
+    color: white;
+}
+
+.btn-primary:hover:not(:disabled) {
+    background: var(--primary-blue-dark);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 112, 242, 0.3);
+}
+
+.btn-primary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.restart-btn {
+    background: transparent;
+    color: var(--text-secondary);
+    border: 1px solid var(--neutral-gray);
+}
+
+.restart-btn:hover {
+    background: #f8f9fa;
+}
+
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+.fade-in {
+    animation: fadeIn 0.4s ease;
+}
+
+.slide-in {
+    animation: slideIn 0.4s ease;
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+
+@media (max-width: 1279px) {
+    .main-content {
+        grid-template-columns: 1.5fr 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .main-content {
+        grid-template-columns: 1fr;
+    }
+
+    .screenshot-area {
+        border-right: none;
+        border-bottom: 1px solid var(--neutral-gray);
+    }
+
+    .progress-steps {
+        gap: 8px;
+    }
+
+    .step-dot {
+        width: 28px;
+        height: 28px;
+        font-size: 12px;
+    }
+
+    .step-connector {
+        width: 20px;
+    }
+}
+
+/* ============================================
+   UTILITY CLASSES
+   ============================================ */
+
+.hidden {
+    display: none !important;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.mt-2 {
+    margin-top: var(--spacing-md);
+}
+
+.mb-2 {
+    margin-bottom: var(--spacing-md);
+}
