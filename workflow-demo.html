@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community Knowledge Engine - Workflow Demo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'SAP 72', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0070F2 0%, #0050B8 100%);
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            color: white;
+        }
+
+        .demo-launcher {
+            text-align: center;
+            max-width: 700px;
+            padding: 60px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 16px;
+            animation: fadeInScale 0.8s ease;
+        }
+
+        .logo {
+            font-size: 48px;
+            font-weight: bold;
+            letter-spacing: 3px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 38px;
+            font-weight: 300;
+            margin-bottom: 16px;
+        }
+
+        .subtitle {
+            font-size: 18px;
+            opacity: 0.9;
+            margin-bottom: 50px;
+            line-height: 1.6;
+        }
+
+        .workflow-preview {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 40px;
+            text-align: left;
+        }
+
+        .workflow-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .steps-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .step-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .step-item:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateX(4px);
+        }
+
+        .step-number {
+            width: 32px;
+            height: 32px;
+            background: white;
+            color: #0070F2;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .start-button {
+            display: inline-block;
+            padding: 20px 60px;
+            background: white;
+            color: #0070F2;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+        }
+
+        .start-button:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+        }
+
+        .keyboard-hint {
+            margin-top: 30px;
+            font-size: 13px;
+            opacity: 0.8;
+        }
+
+        .back-link {
+            margin-top: 20px;
+        }
+
+        .back-link a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            font-size: 14px;
+            transition: opacity 0.3s ease;
+        }
+
+        .back-link a:hover {
+            opacity: 1;
+            text-decoration: underline;
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="demo-launcher">
+        <div class="logo">SAP</div>
+        <h1>Community Knowledge Engine</h1>
+        <p class="subtitle">
+            Experience the complete 6-step workflow demonstrating how consulting cases are intelligently handled through the SAP Community
+        </p>
+
+        <div class="workflow-preview">
+            <div class="workflow-title">📋 Workflow Steps You'll See</div>
+            <div class="steps-list">
+                <div class="step-item">
+                    <div class="step-number">1</div>
+                    <div>Major Post Detection</div>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">2</div>
+                    <div>Child Post Linking</div>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">3</div>
+                    <div>Automated Resolution</div>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">4</div>
+                    <div>Intelligent Routing</div>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">5</div>
+                    <div>Manual Resolution</div>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">6</div>
+                    <div>Knowledge Update</div>
+                </div>
+            </div>
+        </div>
+
+        <a href="prototype/index.html" class="start-button">🚀 Start Workflow Demo</a>
+
+        <div class="keyboard-hint">
+            Press <strong>Space</strong> or <strong>Enter</strong> to begin
+        </div>
+
+        <div class="back-link">
+            <a href="launcher.html">← Back to Main Launcher</a>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('keydown', (e) => {
+            if (e.key === ' ' || e.key === 'Enter') {
+                e.preventDefault();
+                window.location.href = 'prototype/index.html';
+            } else if (e.key === 'Escape') {
+                window.location.href = 'launcher.html';
+            }
+        });
+    </script>
+</body>
+</html>

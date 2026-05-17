@@ -30,11 +30,17 @@ This interactive prototype demonstrates the Community Knowledge Engine, a system
 
 ### Quick Start
 
+**Option 1: Full Presentation Mode**
 1. Open `launcher.html` in any modern web browser (Chrome, Firefox, Edge, Safari)
 2. Choose your preferred path:
    - **Start Full Presentation** → Complete story from problem to impact
    - **Jump to Interactive Demo** → Go directly to the 6-step workflow
    - **View Impact Summary** → See results and technical architecture
+
+**Option 2: Standalone Workflow Demo (Recommended for Separate Demo)**
+1. Open `workflow-demo.html` to focus solely on the 6-step interactive workflow
+2. Perfect for when you want to demonstrate just the core workflow without slides
+3. Shows preview of all 6 steps before starting
 
 ### Navigation
 
@@ -86,7 +92,8 @@ All 6 workflow steps feature your actual screenshots:
 
 ```
 demo-prototype/
-├── launcher.html              # Main entry point
+├── launcher.html              # Main entry point (full presentation)
+├── workflow-demo.html         # Standalone workflow demo (NEW!)
 ├── slides/                    # Presentation slides
 │   ├── 01-problem.html       # Challenge: Efficiency gap
 │   ├── 02-solution.html      # Solution architecture
